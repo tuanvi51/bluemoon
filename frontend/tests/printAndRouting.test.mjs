@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getNavGroups } from "../src/layouts/navigation.js";
+import { getInitials } from "../src/utils/format.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const srcRoot = path.resolve(__dirname, "../src");
@@ -145,4 +146,24 @@ test("Select CSS: single-line selects use explicit height, custom chevron, and b
     /select:disabled,[\s\S]*?background-color:\s*var\(--bg-raised\);/,
     "disabled selects must use background-color so the dropdown chevron is preserved",
   );
+});
+
+test("Avatar initials ignore parenthetical suffixes like (BQT) and punctuation", () => {
+  assert.equal(getInitials("Lê Tuấn Vĩ (BQT)"), "LV");
+  assert.equal(getInitials("Nguyễn Quang Nhật (BQT)"), "NN");
+  assert.equal(getInitials("Đỗ Thanh Nhi"), "ĐN");
+  assert.equal(getInitials("Quản trị viên SE09"), "QS");
+  assert.equal(getInitials("(BQT)"), "BQ");
+  assert.equal(getInitials("   "), "BM");
+});
+
+test("ResidentHomePage member-card keeps full names unwrapped and stacks badge in .member-card-meta", () => {
+  const pagesCss = fs.readFileSync(path.join(srcRoot, "styles/pages.css"), "utf8");
+  const memberStrong = pagesCss.match(/\.member-card-body\s+strong\s*\{[^}]*\}/)?.[0] || "";
+  assert.ok(memberStrong, "pages.css must style .member-card-body strong");
+  assert.doesNotMatch(memberStrong, /white-space:\s*nowrap/, "member names must not truncate with nowrap");
+  assert.match(pagesCss, /\.member-card-meta\s*\{[\s\S]*?flex-wrap:\s*wrap;/);
+
+  const residentHome = fs.readFileSync(path.join(srcRoot, "pages/ResidentHomePage.jsx"), "utf8");
+  assert.match(residentHome, /className="member-card-meta"/);
 });

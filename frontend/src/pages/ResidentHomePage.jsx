@@ -162,15 +162,17 @@ export default function ResidentHomePage() {
                     <article key={member.id} className="member-card lift">
                       <Avatar name={member.fullName} size={44} />
                       <div className="member-card-body">
-                        <strong>{member.fullName}</strong>
-                        <small className="member-relation">
-                          <span style={{ color: meta.color }}>
-                            <Icon name={meta.icon} size={13} />
-                          </span>
-                          {member.relationship}
-                        </small>
+                        <strong title={member.fullName}>{member.fullName}</strong>
+                        <div className="member-card-meta">
+                          <small className="member-relation">
+                            <span style={{ color: meta.color }}>
+                              <Icon name={meta.icon} size={13} />
+                            </span>
+                            {member.relationship}
+                          </small>
+                          <StatusBadge status={member.currentStatus} />
+                        </div>
                       </div>
-                      <StatusBadge status={member.currentStatus} />
                     </article>
                   );
                 })}

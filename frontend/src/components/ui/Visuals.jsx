@@ -2,7 +2,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "../../contexts/useAuth.js";
 import { findActiveNav, getNavGroups } from "../../layouts/navigation.js";
 import { Icon } from "./Icons.jsx";
-import { formatRole } from "../../utils/format.js";
+import { formatRole, getInitials } from "../../utils/format.js";
 
 const AVATAR_GRADIENTS = [
   "linear-gradient(135deg, #38bdf8, #6366f1)",
@@ -13,13 +13,6 @@ const AVATAR_GRADIENTS = [
   "linear-gradient(135deg, #60a5fa, #2563eb)",
   "linear-gradient(135deg, #2dd4bf, #0ea5e9)",
 ];
-
-function getInitials(name = "") {
-  const parts = String(name).trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "BM";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-}
 
 function hashName(name = "") {
   let h = 0;

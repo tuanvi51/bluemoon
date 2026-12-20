@@ -148,3 +148,21 @@ export function getCampaignBadgeMeta(campaign, today = todayIsoDate()) {
   }
   return { status: "OPEN", label: "Đang mở", tone: "positive" };
 }
+
+export function getInitials(name = "") {
+  const cleanTokens = (value) =>
+    String(value)
+      .trim()
+      .split(/\s+/)
+      .map((part) => part.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ""))
+      .filter(Boolean);
+
+  const withoutParens = String(name).replace(/\([^)]*\)/g, " ");
+  let parts = cleanTokens(withoutParens);
+  if (parts.length === 0) {
+    parts = cleanTokens(name);
+  }
+  if (parts.length === 0) return "BM";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
