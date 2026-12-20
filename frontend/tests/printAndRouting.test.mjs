@@ -132,3 +132,17 @@ test("RBAC nav & routing: /resident-accounts is restricted to ADMIN and BQT", ()
     "/resident-accounts route must require ADMIN or BQT",
   );
 });
+
+test("Select CSS: single-line selects use explicit height, custom chevron, and background-color on disabled", () => {
+  const css = fs.readFileSync(path.join(srcRoot, "styles/global.css"), "utf8");
+  assert.match(
+    css,
+    /select:not\(\[multiple\]\):not\(\[size\]\)\s*\{[\s\S]*?appearance:\s*none;[\s\S]*?height:\s*40px;/,
+    "single-line selects must set appearance: none and explicit height: 40px",
+  );
+  assert.match(
+    css,
+    /select:disabled,[\s\S]*?background-color:\s*var\(--bg-raised\);/,
+    "disabled selects must use background-color so the dropdown chevron is preserved",
+  );
+});

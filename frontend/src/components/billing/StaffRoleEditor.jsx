@@ -26,7 +26,7 @@ export default function StaffRoleEditor({ account, currentUserId, onSaved }) {
         value={role}
         disabled={busy}
         onChange={(e) => setRole(e.target.value)}
-        style={{ width: "auto", minWidth: 150, minHeight: 36 }}
+        style={{ width: "auto", minWidth: 150, height: 36, minHeight: 36 }}
       >
         {["BQT", "ACCOUNTANT", "TREASURER", "ADMIN"].map((v) => (
           <option key={v} value={v}>
